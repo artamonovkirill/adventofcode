@@ -2,9 +2,8 @@
 
 set -e
 
-language="${1?-Please provide target languate as first argument}"
-path="${2?-Please provide target path as first argument}"
-folder="$(basename "$path")"
+language="${1:?Please provide target language as first argument}"
+path="${2:?Please provide target path as second argument}"
 
 case $language in
   go)
@@ -15,9 +14,14 @@ case $language in
     git add -A "${path}"
     ;;
   python)
+    if [[ $path =~ ^([0-9]{4})/([0-9]{1,2})$ ]]; then
+      path="y${BASH_REMATCH[1]}/d$(printf %02d "$((10#${BASH_REMATCH[2]}))")"
+    fi
     mkdir -p "${path}"
-    cp 'template/dx.py' "${path}/d${folder}.py"
-    cp 'template/dx_test.py' "${path}/d${folder}_test.py"
+    touch "$(dirname "${path}")/__init__.py" "${path}/__init__.py"
+    cp 'template/solution.py' "${path}/solution.py"
+    cp 'template/solution_test.py' "${path}/solution_test.py"
+    git add "$(dirname "${path}")/__init__.py"
     ;;
   *)
     echo "Unsupported language: ${language}"
