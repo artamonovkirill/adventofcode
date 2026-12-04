@@ -1,6 +1,6 @@
 import pytest
 
-from .solution import solve, best, solve2
+from .solution import solve, shortest_pattern, solve2
 
 
 @pytest.mark.parametrize("barcode, expected", [
@@ -11,7 +11,7 @@ from .solution import solve, best, solve2
     ('o??v???y', 5),
 ])
 def test_best(barcode: str, expected: int):
-    assert best(barcode) == expected
+    assert shortest_pattern(barcode) == expected
 
 
 def test_solves_example():
