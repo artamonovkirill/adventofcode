@@ -4,7 +4,7 @@ from pathlib import Path
 def solve(file: str) -> int:
     path = Path(__file__).parent / file
     with path.open() as f:
-        content = f.readlines()
+        content = [l.strip() for l in f.readlines()]
     for line in content:
         print(line)
     return 0
