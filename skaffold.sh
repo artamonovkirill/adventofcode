@@ -7,7 +7,8 @@ path="${2:?Please provide target path as second argument}"
 
 case $language in
   go)
-    mkdir -p "${path}"
+    mkdir -p "$(dirname "${path}")"
+    mkdir "${path}"
     cp 'template/main.go' "${path}/main.go"
     cp 'template/main_test.go' "${path}/main_test.go"
     sed --in-place "s,template,$path,g" "${path}/main.go"
@@ -17,7 +18,8 @@ case $language in
     if [[ $path =~ ^([0-9]{4})/([0-9]{1,2})$ ]]; then
       path="y${BASH_REMATCH[1]}/d$(printf %02d "$((10#${BASH_REMATCH[2]}))")"
     fi
-    mkdir -p "${path}"
+    mkdir -p "$(dirname "${path}")"
+    mkdir "${path}"
     touch "$(dirname "${path}")/__init__.py" "${path}/__init__.py"
     cp 'template/solution.py' "${path}/solution.py"
     cp 'template/solution_test.py' "${path}/solution_test.py"
